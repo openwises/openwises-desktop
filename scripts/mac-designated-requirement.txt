@@ -1,0 +1,3 @@
+# Fixed designated requirement for every OpenWises Desktop release (TCC keys grants on it).
+# Leaf = SHA-1 of the OpenWises Desktop Signing certificate (private key only in the runner secret).
+designated => identifier "com.openwises.desktop" and certificate leaf = H"6122f2a85c42628cb8f1f2e3edfaafd6912a0b46"

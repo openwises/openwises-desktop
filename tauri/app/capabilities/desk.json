@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "desk",
+  "description": "本机操作 frame and pill windows: app commands (desk_answer / desk_stop) plus event listening only.",
+  "windows": ["desk-pill", "desk-frame", "desk-edge-top", "desk-edge-bottom", "desk-edge-left", "desk-edge-right", "desk-cursor", "desk-bar", "desk-ol-frame", "desk-ol-top", "desk-ol-bottom", "desk-ol-left", "desk-ol-right"],
+  "permissions": ["core:event:default"]
+}

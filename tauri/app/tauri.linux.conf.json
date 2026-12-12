@@ -1,0 +1,20 @@
+{
+  "productName": "openwises-desktop",
+  "bundle": {
+    "targets": [
+      "deb",
+      "appimage"
+    ],
+    "linux": {
+      "deb": {
+        "depends": [
+          "openssh-client"
+        ],
+        "replaces": [
+          "openwises-desktop (<< 0.2.0)"
+        ],
+        "desktopTemplate": "linux/openwises-desktop.desktop"
+      }
+    }
+  }
+}

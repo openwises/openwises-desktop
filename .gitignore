@@ -1,0 +1,10 @@
+node_modules/
+*.png
+*.enc
+*.env
+dist/
+tauri/e2e/.run-gui-frozen.sh
+tauri/core.*
+tauri/e2e/bin/
+tauri/e2e/.*-frozen*.sh
+tauri/e2e/.freeze*.sh

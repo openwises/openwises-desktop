@@ -1,0 +1,21 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>OpenWises</title>
+<style>
+:root{--c:#2e6444;--neutral:#3a4350;--ink:#1d2430;--muted:#5d6675;--line:#e3e6ea;--bg:#fff}
+@media (prefers-color-scheme:dark){:root{--ink:#eef1f5;--muted:#a4adba;--line:#3a414c;--bg:#1d222a;--c:#4f9a6c}}
+html,body{margin:0;height:100%;background:transparent;color:var(--ink);font:12px/1.3 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow:hidden;user-select:none}
+.box{box-sizing:border-box;height:100%;border:1px solid var(--c);border-radius:8px;background:var(--bg);padding:0 4px 0 10px;display:flex;align-items:center;gap:8px;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none;animation:p 1.2s ease-in-out infinite}
+@keyframes p{50%{opacity:.35}}
+.what{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:650}
+.take{color:var(--muted);white-space:nowrap}
+button{font:inherit;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--ink);padding:2px 8px;cursor:pointer;white-space:nowrap}
+button.primary{background:var(--neutral);border-color:var(--neutral);color:#fff;font-weight:650}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){.dot{animation:none}}
+</style>
+<script defer src="lang/vi.js"></script><script defer src="lang/fr.js"></script><script defer src="lang/de.js"></script><script defer src="lang/es.js"></script><script defer src="lang/id.js"></script><script defer src="lang/th.js"></script><script defer src="lang/lo.js"></script><script defer src="i18n.js"></script><script defer src="bridge.js"></script><script defer src="desk-describe.js"></script><script defer src="desk-bar.js"></script>
+</head><body>
+<div class="box" id="run"><span class="dot"></span><span class="what" id="what"></span><button type="button" class="take" id="take"></button><button type="button" class="primary" id="stop"></button></div>
+<div class="box" id="taken" hidden><span class="what" id="taken-what"></span><button type="button" class="primary" id="resume"></button><button type="button" id="end"></button></div>
+</body></html>

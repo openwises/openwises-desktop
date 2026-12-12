@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN" class="i18n-pending"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenWises Desktop</title>
+<link rel="preload" href="fonts/noto-sans-thai-thai-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/noto-sans-thai-thai-700-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/ow-symbols2.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/ow-symbols1.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="vendor/xterm.css"><link rel="stylesheet" href="ds.css"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="design-system.css">
+<script defer src="vendor/xterm.js"></script><script defer src="vendor/addon-fit.js"></script><script defer src="vendor/addon-unicode11.js"></script><script defer src="cjk-fit.js"></script><script defer src="ime-input.js"></script><script defer src="input-diag.js"></script>
+<script defer src="lang/vi.js"></script><script defer src="lang/fr.js"></script><script defer src="lang/de.js"></script><script defer src="lang/es.js"></script><script defer src="lang/id.js"></script><script defer src="lang/th.js"></script><script defer src="i18n.js"></script><script defer src="bridge.js"></script><script defer src="cloud-mode.js"></script><script defer src="sync-view.js"></script><script defer src="project-view.js"></script><script defer src="help-tip.js"></script><script defer src="encryption.js"></script><script defer src="conv-bar.js"></script><script defer src="node-host.js"></script><script defer src="cleanup-view.js"></script><script defer src="files-view.js"></script><script defer src="terminals.js"></script><script defer src="sessions-view.js"></script><script defer src="desk-describe.js"></script><script defer src="folder-rules.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<aside>
+ <div class="side-top">
+  <div class="brand"><svg class="brand-icon" viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="11.4" fill="#C63E2D"/><path d="M15.9 17.2 L20.8 31.7 L26 24.2 L31.2 31.7 L36.1 17.2" stroke="#fff" stroke-width="6.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-text"><span class="brand-name">OpenWises</span><span class="brand-sub">Desktop</span></span></div>
+  <button type="button" id="side-collapse" class="icon-btn side-toggle" data-i18n-title="sessions.hide" data-i18n-aria="sessions.hide"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="2"/><path d="M6 2.5v11"/></svg></button>
+  <button type="button" id="side-open" class="icon-btn side-toggle" data-i18n-title="sessions.show" data-i18n-aria="sessions.show" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="2"/><path d="M6 2.5v11"/></svg></button>
+ </div>
+ <div class="role-switch seg" id="role-switch" role="tablist" hidden></div>
+ <nav aria-label="OpenWises">
+  <button type="button" data-view="mine" aria-current="page" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2.5" width="12" height="4.5" rx="1.2"/><rect x="2" y="9" width="12" height="4.5" rx="1.2"/></svg><span class="nav-label" data-i18n="nav.mine">我的席位</span></button>
+  <button type="button" data-view="browse"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.8"/><path d="M2.2 8h11.6M8 2.2c2 2 2 9.6 0 11.6M8 2.2c-2 2-2 9.6 0 11.6"/></svg><span class="nav-label" data-i18n="nav.browse">全球节点列表</span></button>
+  <button type="button" id="nav-forum" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3h8v5.5h-4.5l-2.5 2v-2h-1zM10.5 6h3v5h-1v2l-2.5-2h-2.5"/></svg><span class="nav-label" data-i18n="nav.forum">论坛 ↗</span></button>
+ </nav>
+ <p id="nav-status" class="status nav-status" role="status" aria-live="polite"></p>
+ <div id="sessions-view" class="sessions-col" role="complementary" data-i18n-aria="sessions.title" hidden></div>
+ <div id="sharer-side" class="sharer-side" hidden></div>
+ <div class="side-foot">
+  <div id="update" class="update" role="status" aria-live="polite" hidden><p id="update-text"></p><button id="update-action" type="button"></button></div>
+  <div class="side-acct">
+   <div class="side-acct-row"><button type="button" data-view="settings" class="side-settings"><svg viewBox="0 0 16 16" aria-hidden="true" class="gear"><path d="M6.9 1.5h2.2l.35 1.75 1.05.45 1.5-1 1.55 1.55-1 1.5.45 1.05 1.75.35v2.2l-1.75.35-.45 1.05 1 1.5-1.55 1.55-1.5-1-1.05.45-.35 1.75H6.9l-.35-1.75-1.05-.45-1.5 1-1.55-1.55 1-1.5-.45-1.05L1.25 9.1V6.9L3 6.55l.45-1.05-1-1.5L4 2.45l1.5 1 1.05-.45z"/><circle cx="8" cy="8" r="2"/></svg><span class="nav-label" data-i18n="nav.settings">设置</span></button><span id="side-signout"></span></div>
+   <div class="account" id="account-line"></div>
+  </div>
+  <div class="side-prefs">
+  <div class="lang-pick side-lang" data-lang-pick id="side-lang"></div>
+  <button type="button" class="theme-cycle" id="side-theme"></button>
+  </div>
+  <span class="version"><span id="app-version"></span> · <button type="button" id="side-check" class="linklike" data-i18n="settings.check"></button></span>
+ </div>
+</aside>
+<div id="proj-dialog" class="pdlg" hidden></div>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<div class="column">
+<main id="main">
+ <p id="centre-banner" class="centre-banner" role="status" hidden></p>
+ <!-- My nodes -->
+ <section id="view-mine" data-view-panel="mine">
+  <div class="topbar" id="topbar"><div class="tb-row1"><div class="tb-nodes" id="tb-nodes" role="tablist"></div><span class="tb-end" id="tb-end"></span></div><div class="tb-row2" id="tb-row2"></div></div>
+  <div class="view-head"><div><h1 data-i18n="tree.title">我的席位</h1></div><button id="mine-refresh" type="button" class="small" data-i18n="common.refresh" hidden>刷新</button></div>
+  <section id="signin" class="card center" hidden>
+   <svg width="44" height="44" viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="11.4" fill="#C63E2D"/><path d="M15.9 17.2 L20.8 31.7 L26 24.2 L31.2 31.7 L36.1 17.2" stroke="#fff" stroke-width="6.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+   <h2 data-i18n="signin.title">用 OpenWises 登录</h2>
+   <p data-i18n="signin.body"></p>
+   <button id="signin-button" type="button" class="primary" data-i18n="signin.button">用 OpenWises 登录</button>
+   <p id="copy-notice" class="small" hidden><span id="copy-notice-text"></span> <button type="button" id="copy-notice-go" class="go-action"></button></p>
+   <p id="first-open" class="muted small" hidden><span id="first-open-text"></span> <button type="button" id="first-open-help" class="go-action" data-i18n="common.helpShort"></button></p>
+   <p id="signin-wait" class="muted" hidden><span data-i18n="signin.waiting"></span><br><button id="signin-cancel" type="button" class="link" data-i18n="signin.cancel"></button></p>
+   <p id="signin-status" class="status" role="status" aria-live="polite"></p>
+  </section>
+  <div id="guide-signin" hidden><section class="guide guide-short" data-guide><p><span data-i18n="guide.shortStart"></span> <button type="button" class="go-action" data-go="browse" data-i18n="go.browse"></button> · <button type="button" class="link" data-help="connect#seat" data-i18n="common.help"></button></p></section></div>
+  <div id="mine-body" hidden>
+   <p class="intro" id="mine-pick" data-i18n="tree.pick" hidden></p>
+   <section id="mine-none" class="card center" hidden></section>
+   <p id="mine-status" class="status" role="status" aria-live="polite"></p>
+   <div id="subs" class="subs" role="list"></div>
+   <section id="mine-empty" class="card center" hidden><h2 data-i18n="mine.empty"></h2><p data-i18n="mine.emptyBody"></p><button type="button" class="primary" data-goto="browse" data-i18n="mine.browse"></button></section>
+   <div id="guide-empty"><section class="guide guide-short" data-guide><p><span data-i18n="guide.shortStart"></span> <button type="button" class="go-action" data-go="browse" data-i18n="go.browse"></button> · <button type="button" class="link" data-help="connect#seat" data-i18n="common.help"></button></p></section></div>
+   <section id="detail" class="card" hidden>
+    <div class="detail-head">
+     <div><h2 id="d-name"></h2><p class="muted" id="d-meta"></p><p class="muted small d-billing" id="d-billing" hidden><button type="button" class="link" data-help="models-and-usage#seat-limits" data-i18n="seat.billing"></button></p></div>
+     <div class="row"><button id="d-connect" type="button" class="primary" data-i18n="ws.connect"></button><button id="d-rebuy" type="button" class="primary" hidden></button><button id="d-disconnect" type="button" class="small" data-i18n="ws.disconnect" hidden></button><button id="d-manage" type="button" class="link" data-i18n="mine.manage"></button><button id="d-guide" type="button" class="link" data-i18n="guide.open"></button></div>
+    </div>
+    <p id="d-status" class="status" role="status" aria-live="polite"></p>
+    <button id="d-retry" type="button" class="small" data-i18n="ws.retry" hidden>重试</button>
+    <details id="d-detail" class="muted tech" hidden><summary data-i18n="ws.techDetail">技术详情</summary><pre id="d-detail-text"></pre></details>
+    <div id="guide-detail"><section class="guide guide-short" data-guide hidden><p><span data-i18n="guide.short"></span> <button type="button" class="go-action" data-go="diagnose" data-i18n="go.diagnose"></button> · <button type="button" class="link" data-help="connect#seat" data-i18n="common.help"></button></p></section></div>
+    <ul id="d-missing" class="muted" hidden></ul>
+    <div class="panel" data-tab-panel="ai">
+     <div class="ai-main">
+     <div class="term-bar">
+      <div class="node-tabs" id="node-tabs" role="tablist" hidden></div><button type="button" class="ws-name ws-home" id="ws-name" hidden></button><span class="seat-chips" id="seat-chips" hidden></span><div class="menu-pop seat-menu" id="seat-menu" role="menu" hidden></div>
+      <div class="term-tabs" id="term-tabs" role="tablist"></div>
+      <span class="ws-tools" id="ws-tools">
+       <button type="button" class="icon-btn" id="open-more" aria-haspopup="menu" aria-expanded="false" data-i18n-title="ws.openMenu" data-i18n-aria="ws.openMenu" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></button>
+       <button type="button" class="icon-btn" id="ws-more" aria-haspopup="menu" aria-expanded="false" data-i18n-title="ws.more" data-i18n-aria="ws.more" hidden>⋯</button>
+       <div class="menu-pop" id="open-menu" role="menu" hidden></div>
+       <div class="menu-pop" id="ws-menu" role="menu" hidden></div>
+      </span>
+      <span class="sel-tools" id="sel-tools">
+      <label class="model-pick agent-pick"><span data-i18n="term.agent">AI Agent</span> <select id="term-agent"><option value="claude">Claude</option><option value="codex">Codex</option></select></label>
+      <label class="model-pick"><span data-i18n="term.model">模型</span> <select id="term-model" disabled><option value="" data-i18n="term.defaultModel">节点默认</option></select></label><button type="button" class="link small model-help" data-help="models-and-usage#models" data-i18n="common.helpShort"></button>
+      <span class="perm-pick" id="effort-pick"><label class="model-pick"><span>速度/强度</span> <select id="term-effort"><option value="">默认</option><option value="low">极速 (low)</option><option value="medium">均衡 (medium)</option><option value="high">深度 (high)</option><option value="max">极致 (max)</option></select></label></span>
+      <span class="perm-pick" id="run-pick" hidden><label class="model-pick"><span data-i18n="run.label">运行位置</span> <select id="term-run"></select></label><span id="run-tip"></span></span><span class="perm-pick" id="perm-pick"><label class="model-pick"><span data-i18n="perm.label">权限模式</span> <select id="term-perm"></select></label><span id="perm-tip"></span></span><button type="button" class="small desk-btn" id="desk-btn" aria-pressed="false" hidden></button>
+      </span>
+      <span class="open-btns" id="open-btns">
+      <button type="button" class="small" data-open="claude" data-i18n="term.claude" disabled></button>
+      <button type="button" class="small" data-open="codex" data-i18n="term.codex" disabled></button>
+      <button type="button" class="small" data-open="shell" data-i18n="term.shell" disabled></button>
+      </span>
+      <span id="term-blocked" class="term-blocked status warn" hidden><span id="term-blocked-text"></span> <button type="button" id="term-blocked-fix" class="small" hidden></button></span>
+     </div>
+     <div class="terms" id="terms"><p class="empty" id="terms-empty" data-i18n="term.empty"></p></div>
+     <div id="seat-alert" class="seat-alert" role="status" hidden></div>
+     <div class="conv-wrap" id="conv-wrap"><div id="conv-pop" class="conv-pop" hidden><div id="files-view" class="files-view"></div></div><div id="conv-bar" class="conv-bar" hidden></div><span class="conv-tools" id="conv-tools"></span></div>
+     <p class="hint" id="term-hint" data-i18n="term.hint"></p>
+     </div>
+    </div>
+   </section>
+  </div>
+ </section>
+
+ 
+
+ <!-- Browse nodes -->
+ <section id="view-browse" data-view-panel="browse" hidden>
+  <div class="view-head"><div><h1 data-i18n="browse.title">全球节点列表</h1></div><div class="row"><button id="browse-all" type="button" class="link" data-i18n="browse.all" hidden></button><button id="browse-refresh" type="button" class="small" data-i18n="common.refresh"></button></div></div>
+  <p class="intro" data-i18n="browse.intro"></p>
+  <p id="browse-status" class="status" role="status" aria-live="polite"></p>
+  <div id="nodes" class="nodes"></div>
+ </section>
+
+ <!-- Settings -->
+ <section id="view-sharer" data-view-panel="sharer" hidden><h1 data-i18n="role.sharerTitle"></h1><div id="sharer-home"></div></section>
+ <section id="view-settings" data-view-panel="settings" hidden>
+  <div class="view-head"><h1 data-i18n="settings.title">设置</h1></div>
+  <div class="settings-wrap"><nav class="settings-nav" id="settings-nav" data-i18n-aria="settings.title"></nav>
+  <div class="settings">
+   <section class="card" data-sec="general" id="s-lang-card"><h2 data-i18n="settings.lang"></h2><div class="lang-pick" data-lang-pick id="s-lang"></div></section>
+   
+   <section class="card" data-sec="general" id="s-storage"><h2 data-i18n="storage.title"></h2><label class="diag-switch"><input type="checkbox" id="s-cloud-on"> <span data-i18n="cloud.switch"></span></label><span id="s-cloud-tip"></span><p class="status ok" id="s-cloud-auto" data-i18n="cloud.autoOn" hidden></p><label class="diag-switch"><input type="checkbox" id="s-chatsync-on"> <span data-i18n="chatsync.switch"></span></label><span id="s-chatsync-tip"></span><p class="muted" data-i18n="storage.note"></p></section>
+   <section class="card" data-sec="general" id="s-desk"><h2 data-i18n="desk.title"></h2><label class="model-pick"><span data-i18n="desk.settingsMode"></span> <select id="s-desk-mode"></select></label><p class="muted" data-i18n="desk.settingsNote" data-help="desktop#computer-use"></p></section>
+   <section class="card" data-sec="general" id="s-keys"><h2 data-i18n="keys.title"></h2><table class="keys-table" id="s-keys-list"></table><p class="muted" data-i18n="keys.note" data-help="desktop#shortcuts"></p></section>
+   <section class="card" data-sec="security" id="s-security"><h2 data-i18n="sec.title"></h2><div id="s-security-list"></div></section>
+   <section class="card" data-sec="account" id="s-billing"><h2 data-i18n="billing.title"></h2><p class="muted" data-i18n="billing.note"></p><div id="subs-home"></div></section>
+   <section class="card" data-sec="account" id="s-account-card"><h2 data-i18n="settings.account"></h2><p id="s-account" class="muted"></p><div class="row"><button id="s-manage" type="button" class="small" data-i18n="settings.manage"></button><button id="s-signout" type="button" class="small" data-i18n="account.signOut"></button></div></section>
+   <section class="card" data-sec="node" id="s-sharer"><h2 data-i18n="sharer.stepsTitle"></h2><ol class="sharer-steps" id="s-sharer-steps"></ol><div class="row"><button id="s-sharer-go" type="button" class="primary small"></button></div><p class="muted small sharer-fees"><button type="button" class="link" data-help="fees#sharer" data-i18n="sharer.fees"></button></p><button id="s-node-host-open" type="button" class="primary small" data-i18n="sharer.deploy" hidden></button><div id="s-node-host"></div></section>
+   <section class="card" data-sec="diag" id="s-diagshare"><h2 data-i18n="diag.title"></h2><label class="diag-switch"><input type="checkbox" id="s-diagshare-on" checked> <span data-i18n="diag.switch"></span></label><span id="s-diagshare-tip"></span><p class="muted" data-i18n="diag.note" data-help="desktop#diagnostics"></p></section>
+   <section class="card" data-sec="diag" id="s-help"><h2 data-i18n="settings.help"></h2><p class="muted"><span data-i18n="settings.diagShort"></span> <button type="button" class="link" data-help="connect#advanced" data-i18n="common.help"></button></p><div class="row"><button id="s-diag" type="button" class="small" data-i18n="settings.diag"></button><button id="s-diag-copy" type="button" class="small" data-i18n="settings.diagCopy" hidden></button></div><pre id="s-diag-out" class="keybox" hidden></pre><div class="row input-diag-row"><label class="diag-switch"><input type="checkbox" id="s-input-diag"> <span data-i18n="idiag.switch"></span></label><span id="s-input-diag-tip"></span><span id="s-input-diag-state" class="muted"></span></div></section>
+   <section class="card" data-sec="advanced" id="s-advanced"><h2 data-i18n="settings.advanced"></h2><p class="muted"><span data-i18n="settings.resetShort"></span> <span id="s-reset-tip"></span></p><button id="s-reset-key" type="button" class="small" data-i18n="settings.resetKey"></button><p id="s-reset-status" class="status" role="status" aria-live="polite"></p></section>
+   <section class="card" data-sec="updates" id="s-updates"><h2 data-i18n="settings.updates"></h2><p id="s-version" class="muted"></p><p id="s-update" class="status" role="status" aria-live="polite"></p><button id="s-check" type="button" class="small" data-i18n="settings.check"></button></section>
+  </div></div>
+ </section>
+</main>
+<footer class="usage" id="usage" role="status" aria-live="off"><span data-i18n="usage.pick"></span></footer>
+</div>
+</body></html>

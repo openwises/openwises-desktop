@@ -1,0 +1,33 @@
+[package]
+name = "ow-sync"
+version.workspace = true
+edition.workspace = true
+description = "OpenWises folder sync: one local folder <-> one cloud folder over the user's SSH login (two-way-safe)."
+publish.workspace = true
+
+[dependencies]
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "process", "io-util", "sync", "time", "fs"] }
+notify = "6"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+hex = "0.4"
+base64 = "0.22"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+uuid = { version = "1", features = ["v4"] }
+chacha20poly1305 = "0.10"
+rand = "0.8"
+# 0.3.65 recovery code: the folder key is wrapped with Argon2id(code) + XChaCha20-Poly1305.
+argon2 = { version = "0.6", default-features = false, features = ["alloc"] }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[features]
+# e2e builds only: *.owfake-cloud / *.owfake-hang names act as cloud placeholders (local.rs).
+fake-cloud = []
+
+[dev-dependencies]
+ow-sync = { path = ".", features = ["fake-cloud"] }
+tempfile = "3"
+tokio = { version = "1", features = ["full"] }

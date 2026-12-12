@@ -1,0 +1,8 @@
+target/
+node_modules/
+ui/vendor/
+app/gen/
+crates/*/Cargo.lock
+!app/icons/*.png
+ui-dist/
+ui-maps/

@@ -1,0 +1,33 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>OpenWises</title>
+<style>
+:root{--red:#2e6444;--neutral:#3a4350;--ink:#1d2430;--muted:#5d6675;--line:#e3e6ea;--bg:#fff}
+@media (prefers-color-scheme:dark){:root{--ink:#eef1f5;--muted:#a4adba;--line:#3a414c;--bg:#1d222a}}
+html,body{margin:0;height:100%;min-height:0;background:var(--bg);color:var(--ink);font:12px/1.3 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow:hidden;user-select:none}
+.box{box-sizing:border-box;height:100%;border:1px solid var(--red);border-radius:8px;padding:0 6px 0 8px;display:flex;align-items:center}
+.line{display:flex;align-items:center;gap:8px;min-width:0}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--red);flex:none;animation:p 1.2s ease-in-out infinite}
+@keyframes p{50%{opacity:.35}}
+.who{font-weight:650;white-space:nowrap}
+.last{display:none;color:var(--muted);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+button{font:inherit;border-radius:7px;border:1px solid var(--line);background:transparent;color:var(--ink);padding:4px 10px;cursor:pointer;white-space:nowrap}
+button.stop{background:var(--neutral);border-color:var(--neutral);color:#fff;font-weight:650}
+button.allow{background:#1f7a3d;border-color:#1f7a3d;color:#fff;font-weight:650}
+.line{flex:1}
+.line[hidden],.ask[hidden]{display:none}
+.ask{flex:1;display:flex;align-items:center;gap:6px;min-width:0}
+.q{font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0}
+.btns{display:flex;gap:5px;flex:none}
+button{padding:2px 8px}
+.line .who{flex:1;overflow:hidden;text-overflow:ellipsis}
+</style>
+<script defer src="lang/vi.js"></script><script defer src="lang/fr.js"></script><script defer src="lang/de.js"></script><script defer src="lang/es.js"></script><script defer src="lang/id.js"></script><script defer src="lang/th.js"></script><script defer src="lang/lo.js"></script><script defer src="i18n.js"></script><script defer src="bridge.js"></script><script defer src="desk-describe.js"></script><script defer src="desk-pill.js"></script>
+</head><body>
+<div class="box">
+  <div class="line" id="line"><span class="dot"></span><span class="who" id="who"></span><span class="last" id="last"></span><button type="button" class="stop" id="stop"></button></div>
+  <div class="ask" id="ask" hidden>
+    <span class="dot"></span><div class="q" id="q"></div>
+    <div class="btns"><button type="button" class="allow" id="allow"></button><button type="button" id="allow60"></button><button type="button" id="deny"></button></div>
+  </div>
+</div>
+</body></html>

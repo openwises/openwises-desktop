@@ -1,0 +1,23 @@
+[workspace]
+resolver = "2"
+members = ["app", "crates/ow-core", "crates/ow-sync", "crates/ow-release", "crates/ow-chat"]
+
+[workspace.package]
+version = "0.3.82"
+edition = "2021"
+license = "UNLICENSED"
+publish = false
+
+[profile.release]
+codegen-units = 4
+lto = "thin"
+opt-level = "s"
+panic = "unwind"
+strip = "symbols"
+
+# 0.3.65: the recovery-code key derivation (Argon2id, 64 MiB) is optimised in debug/test builds too
+# (unoptimised it takes about a minute, which stalls the e2e enable step).
+[profile.dev.package.argon2]
+opt-level = 3
+[profile.dev.package.blake2]
+opt-level = 3

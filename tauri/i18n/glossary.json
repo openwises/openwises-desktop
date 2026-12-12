@@ -1,0 +1,117 @@
+{
+ "version": 1,
+ "note": "One agreed term per language for the core words. Every surface (site, Desktop, forum, node) uses exactly these; CI catalog checks flag deviations. lo is hidden (draft terms). Change a term here first, then on all surfaces together.",
+ "languages_file": "i18n/languages.json",
+ "terms": {
+  "sharer": {
+   "zh": "分享者",
+   "en": "sharer",
+   "vi": "người chia sẻ",
+   "fr": "partageur",
+   "de": "Anbieter",
+   "es": "proveedor",
+   "id": "pembagi",
+   "th": "ผู้แบ่งปัน",
+   "lo": "ຜູ້ແບ່ງປັນ"
+  },
+  "buyer": {
+   "zh": "使用者",
+   "en": "buyer",
+   "vi": "người mua",
+   "fr": "acheteur",
+   "de": "Käufer",
+   "es": "comprador",
+   "id": "pembeli",
+   "th": "ผู้ซื้อ",
+   "lo": "ຜູ້ຊື້"
+  },
+  "seat": {
+   "zh": "席位",
+   "en": "seat",
+   "vi": "chỗ",
+   "fr": "place",
+   "de": "Platz",
+   "es": "plaza",
+   "id": "kursi",
+   "th": "ที่นั่ง",
+   "lo": "ບ່ອນນັ່ງ"
+  },
+  "node": {
+   "zh": "节点",
+   "en": "node",
+   "vi": "nút",
+   "fr": "nœud",
+   "de": "Knoten",
+   "es": "nodo",
+   "id": "node",
+   "th": "โหนด",
+   "lo": "ໂນດ"
+  },
+  "global_nodes_list": {
+   "zh": "全球节点列表",
+   "en": "Global Nodes List",
+   "vi": "Danh sách nút toàn cầu",
+   "fr": "Liste mondiale des nœuds",
+   "de": "Globale Knotenliste",
+   "es": "Lista global de nodos",
+   "id": "Daftar Node Global",
+   "th": "รายการโหนดทั่วโลก",
+   "lo": "ລາຍຊື່ໂນດທົ່ວໂລກ"
+  },
+  "plan": {
+   "zh": "套餐",
+   "en": "plan",
+   "vi": "gói",
+   "fr": "forfait",
+   "de": "Tarif",
+   "es": "plan",
+   "id": "paket",
+   "th": "แพ็กเกจ",
+   "lo": "ແພັກເກດ"
+  },
+  "service_fee": {
+   "zh": "服务费",
+   "en": "service fee",
+   "vi": "phí dịch vụ",
+   "fr": "frais de service",
+   "de": "Servicegebühr",
+   "es": "tarifa de servicio",
+   "id": "biaya layanan",
+   "th": "ค่าบริการ",
+   "lo": "ຄ່າບໍລິການ"
+  },
+  "payout_due": {
+   "zh": "待转账",
+   "en": "due for payout",
+   "vi": "chờ chuyển khoản",
+   "fr": "à verser",
+   "de": "zur Auszahlung fällig",
+   "es": "pendiente de pago",
+   "id": "menunggu transfer",
+   "th": "รอโอน",
+   "lo": "ລໍຖ້າໂອນ"
+  },
+  "desktop_app": {
+   "zh": "桌面端",
+   "en": "Desktop app",
+   "vi": "ứng dụng máy tính",
+   "fr": "application de bureau",
+   "de": "Desktop-App",
+   "es": "aplicación de escritorio",
+   "id": "aplikasi desktop",
+   "th": "แอปเดสก์ท็อป",
+   "lo": "ແອັບເດັສທັອບ"
+  },
+  "one_click_diagnosis": {
+   "zh": "一键诊断",
+   "en": "One-click diagnosis",
+   "vi": "Chẩn đoán một chạm",
+   "fr": "Diagnostic en un clic",
+   "de": "Ein-Klick-Diagnose",
+   "es": "Diagnóstico con un clic",
+   "id": "Diagnosis sekali klik",
+   "th": "วินิจฉัยในคลิกเดียว",
+   "lo": "ກວດສອບໃນຄລິກດຽວ"
+  }
+ }
+}

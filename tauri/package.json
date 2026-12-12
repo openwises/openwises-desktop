@@ -1,0 +1,22 @@
+{
+  "name": "openwises-desktop-tauri",
+  "version": "0.3.82",
+  "private": true,
+  "description": "OpenWises Desktop 0.2 (Rust + Tauri): web UI assets and build tools",
+  "scripts": {
+    "vendor": "node scripts/vendor.cjs",
+    "icons": "tauri icon ../build/icon.png -o app/icons",
+    "dev": "tauri dev --config app/tauri.conf.json",
+    "build": "node scripts/vendor.cjs && tauri build --config app/tauri.conf.json",
+    "test:ui": "node --test ui-test/*.test.cjs"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "2.9.4",
+    "@xterm/addon-fit": "0.10.0",
+    "@xterm/xterm": "5.5.0",
+    "esbuild": "0.24.0"
+  },
+  "dependencies": {
+    "@xterm/addon-unicode11": "0.8.0"
+  }
+}

@@ -1,0 +1,42 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>CJK WebKit check</title>
+<link rel="stylesheet" href="../ui/vendor/xterm.css"><link rel="stylesheet" href="../ui/ds.css"><link rel="stylesheet" href="../ui/style.css">
+<style>html,body{margin:0;background:#fff}#t{width:860px;height:200px;padding:8px}</style>
+<script src="../ui/vendor/xterm.js"></script><script src="../ui/vendor/addon-unicode11.js"></script><script src="../ui/cjk-fit.js"></script>
+</head><body><div id="t"></div>
+<script>
+// 0.3.39 macOS CI: the terminal exactly as the app sets it up (font stack, Unicode 11, the fit
+// face), then 「打字还可以吗测试中文」: each character must start exactly 2 cells after the previous
+// one and be 2 cells - 1 px .. 2 cells wide (no gap, no overlap).
+(async function () {
+  const TEXT = '打字还可以吗测试中文';
+  const stack = getComputedStyle(document.documentElement).getPropertyValue('--ow-mono');
+  const term = new Terminal({ fontFamily: stack, fontSize: 13, cols: 80, rows: 6, allowProposedApi: true });
+  term.open(document.getElementById('t'));
+  try { term.loadAddon(new Unicode11Addon.Unicode11Addon()); term.unicode.activeVersion = '11'; } catch (e) {}
+  await new Promise(r => setTimeout(r, 300));
+  const cw = term._core._renderService.dimensions.css.cell.width;
+  const f = owCjkFace(cw, 13, '../ui/fonts/ow-cjk-mono.woff2');
+  const st = document.createElement('style'); st.textContent = f.css; document.head.append(st);
+  try { await document.fonts.load('13px "' + f.family + '"', '中'); } catch (e) {}
+  term.options.fontFamily = stack.replace('"OW CJK Mono"', '"' + f.family + '","OW CJK Mono"');
+  term.write('ab ' + TEXT + ' cd\r\n');
+  await new Promise(r => setTimeout(r, 800));
+  term.refresh(0, term.rows - 1);
+  await new Promise(r => setTimeout(r, 1200));
+  const m = owCjkMeasure(document.querySelector('#t .xterm-rows'), TEXT);
+  // A runner without a visible GUI session pauses WebKit rendering (requestAnimationFrame), so xterm
+  // may draw no rows: then the same font stack in a plain span gives each glyph advance (what the gap is).
+  let mode = "rows";
+  if (!m.length) {
+    mode = "span";
+    const sp = document.createElement("span"); sp.style.fontFamily = term.options.fontFamily; sp.style.fontSize = "13px"; sp.style.whiteSpace = "pre"; sp.textContent = TEXT; document.body.append(sp);
+    const tn = sp.firstChild; let x0 = null;
+    for (let i = 0; i < TEXT.length; i++) { const rg = document.createRange(); rg.setStart(tn, i); rg.setEnd(tn, i + 1); const r = rg.getBoundingClientRect(); m.push({ ch: TEXT[i], w: r.width, x: x0 === null ? (x0 = r.left) : r.left }); }
+  }
+  const steps = mode === "rows" ? m.slice(1).map((x, i) => x.x - m[i].x) : [];
+  const badW = m.filter(x => x.w < 2 * cw - 1 - 1 || x.w > 2 * cw + 1);
+  const badStep = steps.filter(s => Math.abs(s - 2 * cw) > 1);
+  window.cjkResult = { ok: m.length === TEXT.length && !badW.length && !badStep.length, cell: cw, family: f.family, pct: f.pct, loaded: document.fonts.check('13px "' + f.family + '"', '中'), widths: m.map(x => +x.w.toFixed(2)), steps: steps.map(s => +s.toFixed(2)), ua: navigator.userAgent, mode, rows: (document.querySelector("#t .xterm-rows") || {}).textContent ? document.querySelector("#t .xterm-rows").textContent.trim().slice(0, 40) : "" };
+})();
+</script></body></html>

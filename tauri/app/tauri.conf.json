@@ -1,0 +1,113 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "OpenWises Desktop",
+  "mainBinaryName": "openwises-desktop",
+  "version": "0.3.82",
+  "identifier": "com.openwises.desktop",
+  "build": {
+    "frontendDist": "../ui-dist",
+    "beforeBuildCommand": "node scripts/vendor.cjs && node scripts/ui-dist.cjs"
+  },
+  "app": {
+    "macOSPrivateApi": true,
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "main",
+        "title": "OpenWises Desktop",
+        "width": 1240,
+        "height": 820,
+        "minWidth": 900,
+        "minHeight": 600,
+        "dragDropEnabled": false
+      }
+    ],
+    "security": {
+      "csp": {
+        "default-src": "'self'",
+        "script-src": "'self'",
+        "style-src": "'self' 'unsafe-inline'",
+        "img-src": "'self' data: blob:",
+        "font-src": "'self'",
+        "connect-src": "ipc: http://ipc.localhost",
+        "object-src": "'none'",
+        "base-uri": "'none'",
+        "form-action": "'none'"
+      },
+      "freezePrototype": true
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "deb",
+      "appimage",
+      "nsis",
+      "msi",
+      "app",
+      "dmg"
+    ],
+    "createUpdaterArtifacts": false,
+    "publisher": "OpenWises",
+    "homepage": "https://openwises.com",
+    "category": "DeveloperTool",
+    "shortDescription": "OpenWises Desktop",
+    "longDescription": "Your OpenWises nodes on the desktop: sign in, connect to your cloud workspace, run Claude and Codex there, sync folders.",
+    "copyright": "© 2026 OpenWises",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "linux": {
+      "deb": {
+        "depends": [
+          "openssh-client"
+        ]
+      },
+      "appimage": {
+        "bundleMediaFramework": false
+      }
+    },
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser",
+        "languages": [
+          "SimpChinese",
+          "English"
+        ],
+        "displayLanguageSelector": false
+      },
+      "wix": {
+        "language": [
+          "zh-CN",
+          "en-US"
+        ]
+      }
+    },
+    "macOS": {
+      "minimumSystemVersion": "11.0",
+      "signingIdentity": null
+    }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG9wZW53aXNlcyBkZXNrdG9wIHJlbGVhc2Uga2V5ClJXVFkrTVg4L1R0bmJ5YUtyTkdESEYyYXY0L1hKdXN4ekFrM3JVN1EzQ09SSy9RQXlGUytUeXh5Cg==",
+      "endpoints": [
+        "https://openwises.com/downloads/desktop/latest-tauri.json"
+      ],
+      "windows": {
+        "installMode": "passive"
+      }
+    },
+    "deep-link": {
+      "desktop": {
+        "schemes": [
+          "openwises"
+        ]
+      }
+    }
+  }
+}
